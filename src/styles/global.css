@@ -1,0 +1,226 @@
+/* ── Reset & Base ─────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:      #0a0c10;
+  --bg-2:    #0f1117;
+  --bg-3:    #141720;
+  --bg-card: #11141c;
+  --border:    rgba(99, 179, 237, 0.12);
+  --border-h:  rgba(99, 179, 237, 0.30);
+  --accent:    #63b3ed;
+  --accent-2:  #4fd1c5;
+  --accent-3:  #76e4f7;
+  --text:   #e2e8f0;
+  --text-2: #94a3b8;
+  --text-3: #64748b;
+  --mono: 'Space Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+  --radius:    8px;
+  --radius-lg: 14px;
+  --transition: 0.2s ease;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-h); border-radius: 3px; }
+
+/* Selection */
+::selection { background: rgba(99, 179, 237, 0.2); }
+
+/* ── Typography ───────────────────────────────────────────── */
+h1, h2, h3, h4 { font-family: var(--sans); font-weight: 500; letter-spacing: -0.02em; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { color: var(--accent-3); }
+code { font-family: var(--mono); font-size: 0.85em; }
+
+/* ── Layout ───────────────────────────────────────────────── */
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section    { padding: 80px 0; }
+
+/* ── Background textures ──────────────────────────────────── */
+/* FIX: z-index was 9999 (blocked all clicks). Now -1 sits behind content. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: -1;   /* ← was 9999, now behind everything */
+  opacity: 0.4;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(99,179,237,0.06) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+#root { position: relative; z-index: 1; }
+
+/* ── Scroll-triggered animations (replaces blanket .fade-in) ─ */
+/* Elements start hidden; JS adds .is-visible via IntersectionObserver */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger helpers — apply alongside .reveal */
+.reveal.delay-1 { transition-delay: 0.08s; }
+.reveal.delay-2 { transition-delay: 0.16s; }
+.reveal.delay-3 { transition-delay: 0.24s; }
+.reveal.delay-4 { transition-delay: 0.32s; }
+.reveal.delay-5 { transition-delay: 0.40s; }
+
+/* Hero elements animate immediately (above the fold) */
+.hero-animate {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: heroFadeUp 0.6s ease forwards;
+}
+@keyframes heroFadeUp { to { opacity: 1; transform: translateY(0); } }
+.ha-1 { animation-delay: 0.05s; }
+.ha-2 { animation-delay: 0.15s; }
+.ha-3 { animation-delay: 0.25s; }
+.ha-4 { animation-delay: 0.38s; }
+.ha-5 { animation-delay: 0.50s; }
+.ha-6 { animation-delay: 0.60s; }
+
+/* ── Utility classes ─────────────────────────────────────── */
+.mono       { font-family: var(--mono); }
+.text-accent { color: var(--accent); }
+.text-muted  { color: var(--text-2); }
+
+/* Tag / pill */
+.tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 4px;
+  background: rgba(99, 179, 237, 0.08);
+  border: 1px solid rgba(99, 179, 237, 0.2);
+  color: var(--accent);
+}
+.tag-teal {
+  background: rgba(79, 209, 197, 0.08);
+  border-color: rgba(79, 209, 197, 0.25);
+  color: var(--accent-2);
+}
+.tag-muted {
+  background: rgba(255,255,255,0.03);
+  border-color: var(--border);
+  color: var(--text-3);
+}
+
+/* Section label */
+.section-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+/* Section heading */
+.section-heading {
+  font-size: clamp(26px, 4vw, 38px);
+  font-weight: 400;
+  color: var(--text);
+  margin-bottom: 48px;
+  letter-spacing: -0.02em;
+}
+.section-heading span { color: var(--accent); }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 22px;
+  border-radius: var(--radius);
+  font-family: var(--mono);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #0a0c10;
+  font-weight: 700;
+}
+.btn-primary:hover {
+  background: var(--accent-3);
+  color: #0a0c10;
+  transform: translateY(-1px);
+}
+.btn-outline {
+  background: transparent;
+  border-color: var(--border-h);
+  color: var(--text);
+}
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+/* Cards */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition), transform var(--transition);
+}
+/* Don't apply hover lift to interactive containers (tabs etc.) */
+.card:not(.card-static):hover {
+  border-color: var(--border-h);
+  transform: translateY(-2px);
+}
+
+/* Divider */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* Cursor blink */
+.cursor {
+  display: inline-block;
+  color: var(--accent);
+  animation: blink 1.2s step-end infinite;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+/* ── Responsive helpers ───────────────────────────────────── */
+@media (max-width: 600px) {
+  .section { padding: 60px 0; }
+  .container { padding: 0 16px; }
+}

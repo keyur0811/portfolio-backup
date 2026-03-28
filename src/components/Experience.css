@@ -1,0 +1,212 @@
+.experience-section { background: var(--bg-2); }
+
+/* ── Tabs layout ─────────────────────────────────────────── */
+.exp-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 0;
+  overflow: hidden;
+  margin-bottom: 60px;
+}
+.exp-tabs {
+  background: var(--bg-3);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+}
+.exp-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  padding: 14px 18px;
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.2s, border-color 0.2s;
+}
+.exp-tab:hover { background: rgba(99,179,237,0.04); }
+.exp-tab.active {
+  background: rgba(99,179,237,0.07);
+  border-left-color: var(--accent);
+}
+.exp-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.exp-tab-company {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-2);
+  line-height: 1.4;
+}
+.exp-tab.active .exp-tab-company { color: var(--accent); }
+.exp-tab-period { font-size: 10px; color: var(--text-3); }
+
+.exp-content { padding: 28px 32px; background: var(--bg-card); }
+.exp-panel { display: none; }
+.exp-panel.active { display: block; }
+.exp-panel[hidden] { display: none !important; }
+.exp-role-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+.exp-role { font-size: 19px; font-weight: 400; color: var(--text); }
+.exp-company { font-size: 13px; margin-bottom: 2px; }
+.exp-period  { font-size: 12px; margin-bottom: 18px; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.exp-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+.bullet-arrow { color: var(--accent); font-size: 11px; flex-shrink: 0; margin-top: 5px; }
+
+/* ── Sub sections ─────────────────────────────────────────── */
+.sub-section { margin-bottom: 52px; }
+.sub-heading {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  letter-spacing: -0.01em;
+}
+.sub-desc {
+  font-size: 14px;
+  color: var(--text-2);
+  margin-bottom: 24px;
+  margin-top: 4px;
+}
+
+/* ── Cert Roadmap ─────────────────────────────────────────── */
+.roadmap-list { display: flex; flex-direction: column; }
+.roadmap-item { display: flex; gap: 0; align-items: stretch; }
+
+.roadmap-connector {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 48px;
+  flex-shrink: 0;
+  padding-top: 16px;
+}
+.roadmap-dot {
+  width: 32px; height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  border: 2px solid;
+  z-index: 1;
+}
+.status-done    { background: rgba(72,199,142,0.12); border-color: rgba(72,199,142,0.5); }
+.status-active  { background: rgba(99,179,237,0.12); border-color: var(--accent); box-shadow: 0 0 0 3px rgba(99,179,237,0.1); }
+.status-planned { background: rgba(255,255,255,0.03); border-color: var(--border); }
+
+.roadmap-line {
+  width: 2px;
+  flex: 1;
+  background: var(--border);
+  margin: 4px 0;
+  min-height: 20px;
+}
+.roadmap-body {
+  flex: 1;
+  padding: 16px 20px;
+  margin: 8px 0;
+}
+.roadmap-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+.roadmap-name   { font-size: 15px; font-weight: 500; color: var(--text); }
+.roadmap-issuer { font-size: 11px; color: var(--text-3); }
+.roadmap-right  { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.roadmap-status {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  padding: 2px 8px;
+  border-radius: 4px;
+  border: 1px solid;
+}
+.roadmap-status.status-done    { color: #48c78e; border-color: rgba(72,199,142,0.3); background: rgba(72,199,142,0.08); }
+.roadmap-status.status-active  { color: var(--accent); border-color: rgba(99,179,237,0.3); background: rgba(99,179,237,0.08); }
+.roadmap-status.status-planned { color: var(--text-3); border-color: var(--border); }
+.roadmap-date   { font-size: 11px; color: var(--text-3); }
+.roadmap-desc   { font-size: 13px; color: var(--text-2); line-height: 1.6; }
+
+/* ── Soft Skills grid ─────────────────────────────────────── */
+.soft-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+}
+.soft-card { padding: 20px 22px; }
+.soft-icon  { font-size: 22px; display: block; margin-bottom: 10px; }
+.soft-title { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.soft-desc  { font-size: 13px; color: var(--text-2); line-height: 1.65; }
+
+/* ── Education ────────────────────────────────────────────── */
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+}
+.edu-card    { padding: 22px 24px; }
+.edu-degree  { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.4; margin-bottom: 6px; }
+.edu-school  { font-size: 13px; font-weight: 500; margin-bottom: 8px; }
+.edu-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-3);
+  font-family: var(--mono);
+  flex-wrap: wrap;
+}
+
+/* ── Certifications ───────────────────────────────────────── */
+.cert-list { display: flex; flex-direction: column; gap: 10px; }
+.cert-card {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.cert-icon  { font-size: 22px; flex-shrink: 0; }
+.cert-name  { font-size: 14px; font-weight: 500; color: var(--text); margin-bottom: 6px; }
+.cert-meta  { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.cert-issuer   { font-size: 11px; color: var(--text-3); }
+.cert-expected { font-size: 11px; color: var(--text-3); }
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .exp-layout { grid-template-columns: 1fr; }
+  .exp-tabs {
+    flex-direction: row;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+  }
+  .exp-tabs::-webkit-scrollbar { display: none; }
+  .exp-tab { border-left: none; border-bottom: 2px solid transparent; white-space: nowrap; min-width: max-content; }
+  .exp-tab.active { border-bottom-color: var(--accent); border-left: none; background: rgba(99,179,237,0.07); }
+  .exp-content { padding: 20px; }
+  .roadmap-connector { width: 36px; }
+  .roadmap-dot { width: 26px; height: 26px; font-size: 12px; }
+}
