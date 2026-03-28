@@ -1,0 +1,89 @@
+.contact-section { background: var(--bg); }
+
+.contact-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+}
+.contact-intro {
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.85;
+  margin-bottom: 28px;
+}
+.contact-items { display: flex; flex-direction: column; gap: 10px; }
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.contact-item:not(.contact-item-static):hover {
+  border-color: var(--border-h);
+  transform: translateX(4px);
+}
+.contact-item-static { cursor: default; }
+.contact-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.contact-item-icon {
+  width: 34px; height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(99,179,237,0.08);
+  border: 1px solid rgba(99,179,237,0.15);
+  border-radius: 6px;
+  font-size: 13px;
+  font-family: var(--mono);
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.contact-item-text { display: flex; flex-direction: column; gap: 1px; }
+.contact-item-label {
+  font-size: 10px;
+  color: var(--text-3);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.contact-item-value { font-size: 13px; color: var(--text); }
+
+/* CTA card */
+.contact-cta {
+  padding: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.cta-glow {
+  position: absolute;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(99,179,237,0.10) 0%, transparent 70%);
+  top: -50px; right: -50px;
+  pointer-events: none;
+}
+.cta-label   { font-size: 12px; margin-bottom: 10px; }
+.cta-heading {
+  font-size: 24px;
+  font-weight: 300;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.cta-body {
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.8;
+  margin-bottom: 24px;
+}
+.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.cta-actions .btn { flex: 1; justify-content: center; min-width: 130px; }
+
+@media (max-width: 768px) {
+  .contact-layout { grid-template-columns: 1fr; }
+}

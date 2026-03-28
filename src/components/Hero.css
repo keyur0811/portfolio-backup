@@ -1,0 +1,114 @@
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 120px 0 80px;
+}
+.hero-glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+.hero-glow-1 {
+  width: 520px; height: 520px;
+  background: rgba(99, 179, 237, 0.07);
+  top: -120px; left: -120px;
+}
+.hero-glow-2 {
+  width: 420px; height: 420px;
+  background: rgba(79, 209, 197, 0.05);
+  bottom: 0; right: -80px;
+}
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 780px;
+}
+.hero-greeting {
+  font-size: 14px;
+  color: var(--accent);
+  margin-bottom: 14px;
+  letter-spacing: 0.06em;
+}
+.hero-name {
+  font-size: clamp(40px, 7vw, 74px);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+.hero-role {
+  font-size: clamp(18px, 3vw, 28px);
+  font-weight: 300;
+  color: var(--text-2);
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+.hero-summary {
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.85;
+  max-width: 620px;
+  margin-bottom: 28px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.tag-open {
+  background: rgba(72, 199, 142, 0.1);
+  border-color: rgba(72, 199, 142, 0.3);
+  color: #48c78e;
+}
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
+}
+.hero-links {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+.hero-icon-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-3);
+  font-size: 13px;
+  font-family: var(--mono);
+  transition: color 0.2s;
+}
+.hero-icon-link:hover { color: var(--accent); }
+.hero-icon-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 3px; }
+
+.scroll-indicator {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.scroll-line {
+  width: 1px; height: 56px;
+  background: linear-gradient(to bottom, var(--accent), transparent);
+  animation: scrollFade 2.2s ease-in-out infinite;
+}
+@keyframes scrollFade {
+  0%   { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  50%  { opacity: 1; transform: scaleY(1); }
+  100% { opacity: 0; transform: scaleY(1); transform-origin: bottom; }
+}
+
+@media (max-width: 600px) {
+  .hero { padding: 100px 0 60px; }
+  .hero-cta { flex-direction: column; }
+  .hero-cta .btn { width: 100%; justify-content: center; }
+}

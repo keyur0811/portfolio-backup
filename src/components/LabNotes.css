@@ -1,0 +1,66 @@
+.lab-notes-section { background: var(--bg); }
+
+.lab-notes-intro {
+  font-size: 15px;
+  color: var(--text-2);
+  line-height: 1.8;
+  max-width: 660px;
+  margin-bottom: 40px;
+  margin-top: -24px;
+}
+
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.note-card {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+.note-card:hover .note-title { color: var(--accent); }
+
+.note-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--text-3);
+}
+.note-date { font-size: 11px; letter-spacing: 0.05em; }
+
+.note-title {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.4;
+  transition: color 0.2s;
+}
+.note-summary {
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.7;
+  flex: 1;
+}
+.note-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+
+.note-card-placeholder {
+  border-style: dashed;
+  justify-content: center;
+  min-height: 120px;
+  cursor: default;
+  gap: 8px;
+}
+.note-card-placeholder:hover { transform: none; border-color: var(--border); }
+.note-card-placeholder .mono { font-size: 13px; }
+.note-card-placeholder p    { font-size: 12px; }
